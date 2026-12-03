@@ -56,5 +56,6 @@ while IFS= read -r dir; do
 	install -d -m 755 "$dir/autoconfig"
 	install -m 644 autoconfig/restart.cfg "$dir/autoconfig/restart.cfg"
 	install -m 644 autoconfig/kill-process.cfg "$dir/autoconfig/kill-process.cfg"
+	install -m 644 autoconfig/debug-extension.cfg "$dir/autoconfig/debug-extension.cfg"
 	echo "Installed into $dir"
 done <<< "$selected"

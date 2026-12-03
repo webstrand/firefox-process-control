@@ -1,4 +1,4 @@
-An [AutoConfig](https://support.mozilla.org/kb/customizing-firefox-using-autoconfig) script that adds [Kill Process](#kill-process) to Firefox tabs and [Restart](#restart) to Firefox windows.
+An [AutoConfig](https://support.mozilla.org/kb/customizing-firefox-using-autoconfig) script that adds [Kill Process](#kill-process) to Firefox tabs, [Restart](#restart) to Firefox windows and [Debug Extension](#debug-extension) to extension context menus.
 
 ## Kill Process
 Adds a *Kill Process* menu item below *Unload Tab* in the tab context menu. It kills the tab's content process in the same way as the kill button in `about:processes`, which ends a hung, stuck or thrashing content process.
@@ -26,6 +26,15 @@ The preferences are the same as Waterfox's.
 | `browser.restart_menu.purgecache`       | `false` | Clear the startup cache, as `about:support` does |
 | `browser.restart_menu.showpanelmenubtn` | `true`  | Show the item in the File menu and the app menu  |
 
+## Debug Extension
+Adds a *Debug Extension* menu item below *Manage Extension* in the context menu of an extension, both in the extensions panel and on its toolbar button. It opens the extension's toolbox on the Debugger, in the same window as *Inspect* in `about:debugging`.
+
+The item is hidden for disabled extensions and when DevTools are disabled by policy.
+
+| Pref                            | Default | Effect                                       |
+| ------------------------------- | ------- | -------------------------------------------- |
+| `extensions.debugInContextMenu` | `true`  | Show the item in the extension context menus |
+
 ## Install
 The operator must have superuser access. Changes take effect after Firefox restarts.
 
@@ -45,6 +54,7 @@ sudo install -m 644 autoconfig.cfg "$FFDIR/autoconfig.cfg"
 sudo install -d -m 755 "$FFDIR/autoconfig"
 sudo install -m 644 autoconfig/restart.cfg "$FFDIR/autoconfig/restart.cfg"
 sudo install -m 644 autoconfig/kill-process.cfg "$FFDIR/autoconfig/kill-process.cfg"
+sudo install -m 644 autoconfig/debug-extension.cfg "$FFDIR/autoconfig/debug-extension.cfg"
 ```
 
 ## Uninstall
@@ -55,6 +65,7 @@ sudo rm "$FFDIR/defaults/pref/autoconfig.js"
 sudo rm "$FFDIR/autoconfig.cfg"
 sudo rm "$FFDIR/autoconfig/restart.cfg"
 sudo rm "$FFDIR/autoconfig/kill-process.cfg"
+sudo rm "$FFDIR/autoconfig/debug-extension.cfg"
 sudo rmdir "$FFDIR/autoconfig"
 ```
 
